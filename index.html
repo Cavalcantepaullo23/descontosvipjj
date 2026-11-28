@@ -154,6 +154,18 @@
     .group, .arrow, .sticky { transition: none; }
   }
 </style>
+<!-- Meta Pixel: Descontos VIP JJ - Site -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1481479970836692');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=1481479970836692&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <div class="wrap">
@@ -260,6 +272,21 @@
     });
     document.querySelectorAll(".g-cta").forEach(function (el) { io.observe(el); });
   }
+
+  // Lead per group click. Short delay so the pixel request leaves before WhatsApp opens.
+  var GROUPS = { "Ex4tPH3vzraAVLJXUou74g": "Grupo 1", "C4xZGv7Ck0q6Np0kgFcRUA": "Grupo 2" };
+  document.querySelectorAll('a[href*="chat.whatsapp.com"]').forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (!window.fbq || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      var code = a.href.split("/").pop();
+      fbq("track", "Lead", {
+        content_name: GROUPS[code] || code,
+        content_category: a.closest(".sticky") ? "barra" : "card"
+      });
+      setTimeout(function () { location.href = a.href; }, 300);
+    });
+  });
 </script>
 </body>
 </html>
