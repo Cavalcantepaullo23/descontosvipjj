@@ -3,143 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descontos VIP JJ · Grupo de achadinhos</title>
-<meta name="description" content="Todo dia um achadinho de marca com desconto de verdade. Entre grátis no grupo do WhatsApp.">
-<meta property="og:title" content="Esse preço só saiu no grupo">
-<meta property="og:description" content="Todo dia um achadinho de marca com desconto. Grátis.">
-<meta property="og:image" content="img/p11.jpg">
+<title>Descontos VIP JJ · Grupos de achados no WhatsApp</title>
+<meta name="description" content="Tênis e roupa de treino de marca com desconto, postados todo dia nos grupos do WhatsApp. Entrar é grátis.">
+<meta property="og:title" content="O preço só sai no grupo · Descontos VIP JJ">
+<meta property="og:description" content="Achados de marca todo dia no WhatsApp. Escolha seu grupo, é grátis.">
+<meta property="og:image" content="https://descontosvipjj.com.br/img/x11.jpg">
+<meta name="theme-color" content="#0c0d0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@500;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #f8f3ec;
-    --ink: #24201d;
-    --muted: #8a8079;
-    --coral: #cb6155;
-    --coral-dark: #b04f44;
+    --bg: #0c0d0f;
+    --surface: #15171b;
+    --line: #2a2d33;
+    --text: #f2f1ec;
+    --muted: #8b8f98;
+    --lime: #d7ff3a;
+    --coral: #ff6b3d;
+    --photo: #ecebe7;
+    --display: "Big Shoulders Display", Impact, sans-serif;
+    --body: "Onest", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
   }
-  * { box-sizing: border-box; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    min-height: 100svh;
-    overflow-x: hidden;
+    background: var(--bg); color: var(--text); font-family: var(--body);
+    line-height: 1.5; overflow-x: hidden;
   }
-  /* soft color blobs, same feel as the videos */
-  body::before {
-    content: ""; position: fixed; inset: -20%; z-index: -1;
-    background:
-      radial-gradient(40% 30% at 10% 5%, #f2cfc6 0%, transparent 70%),
-      radial-gradient(35% 30% at 95% 45%, #d5e3d2 0%, transparent 70%),
-      radial-gradient(40% 30% at 20% 95%, #e3dcef 0%, transparent 70%);
-    filter: blur(20px);
-  }
-  main { max-width: 460px; margin: 0 auto; padding: 28px 16px 120px; text-align: center; }
-  .tag { font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* top bar */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .brand { font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
+  .brand span { color: var(--lime); }
+  .ig { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; }
+  .ig:hover { color: var(--text); }
+
+  /* hero */
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--muted); }
   h1 {
-    font-family: "Cormorant Garamond", serif; font-weight: 500; font-style: italic;
-    font-size: clamp(42px, 12vw, 56px); line-height: .95; margin: 14px 0 12px;
+    font-family: var(--display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(64px, 19vw, 132px); line-height: .86; letter-spacing: -.01em;
+    margin: 14px 0 18px;
   }
-  h1 em { color: var(--coral); font-weight: 600; display: block; }
-  .sub { font-size: 16px; line-height: 1.5; color: #4d4540; max-width: 34ch; margin: 0 auto 22px; }
-  .cta {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; padding: 18px 20px; border-radius: 999px;
-    background: var(--coral); color: #fff; text-decoration: none;
-    font-size: 18px; font-weight: 800;
-    box-shadow: 0 10px 24px -8px rgba(203, 97, 85, .7);
-    transition: transform .15s ease, background .15s ease;
-  }
-  .cta:hover { background: var(--coral-dark); }
-  .cta:active { transform: scale(.97); }
-  .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .cta svg { width: 24px; height: 24px; flex: none; }
-  .free { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  h1 .l { display: block; animation: rise .7s cubic-bezier(.16, 1, .3, 1) both; }
+  h1 .l:nth-child(2) { animation-delay: .08s; }
+  h1 .l:nth-child(3) { animation-delay: .16s; color: var(--lime); }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .lead { font-size: 17px; color: #c9c8c2; max-width: 40ch; }
+  .lead b { color: var(--text); font-weight: 700; }
 
-  .strip {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 34px -16px 8px; padding: 10px 16px 18px; scrollbar-width: none;
-  }
-  .strip::-webkit-scrollbar { display: none; }
-  .strip img {
-    width: 82%; height: auto; flex: none; scroll-snap-align: center;
-    /* the frame already has the card shadow; fade its tinted edges into the page */
-    -webkit-mask-image: radial-gradient(75% 75% at 50% 50%, #000 70%, transparent 100%);
-    mask-image: radial-gradient(75% 75% at 50% 50%, #000 70%, transparent 100%);
-  }
-  .note { font-size: 11px; color: var(--muted); }
+  /* price ticker: real deals that went out in the groups */
+  .ticker { margin: 34px 0 0; border-block: 1px solid var(--line); overflow: hidden; background: var(--surface); }
+  .ticker-track { display: flex; width: max-content; animation: tick 38s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-set { display: flex; }
+  .deal { display: flex; align-items: baseline; gap: 10px; padding: 14px 22px; white-space: nowrap; border-right: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .deal .n { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .deal s { color: #6c7079; }
+  .deal b { color: var(--lime); font-size: 15px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
 
-  ul { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 10px; text-align: left; }
-  li {
-    background: rgba(255, 255, 255, .7); border-radius: 16px; padding: 14px 16px;
-    font-size: 15px; line-height: 1.4;
+  /* groups */
+  .groups { display: grid; gap: 16px; margin: 40px 0 0; }
+  .group {
+    display: flex; flex-direction: column; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    text-decoration: none; transition: transform .2s ease, border-color .2s ease;
   }
-  li b { display: block; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 22px; font-weight: 600; color: var(--coral); }
+  .group:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .group:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .g1 { --accent: var(--lime); --on-accent: #0c0d0f; }
+  .g2 { --accent: var(--coral); --on-accent: #0c0d0f; }
+  .shot { position: relative; background: var(--photo); aspect-ratio: 4 / 3; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .pills { position: absolute; inset: 12px 12px auto; display: flex; justify-content: space-between; }
+  .pill { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(12, 13, 15, .86); color: var(--text); padding: 6px 10px; border-radius: 999px; }
+  .pill i { font-style: normal; color: var(--accent); }
+  .pill.open::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: 1px; }
+  .g-body { padding: 18px 18px 20px; }
+  .g-title { font-family: var(--display); font-weight: 900; font-size: 38px; line-height: .95; text-transform: uppercase; }
+  .g-desc { color: #c9c8c2; font-size: 15px; margin-top: 8px; }
+  .g-cta {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--accent); color: var(--on-accent);
+    font-family: var(--display); font-weight: 900; font-size: 24px; letter-spacing: .03em; text-transform: uppercase;
+    padding: 16px 18px; margin-top: auto;
+  }
+  .arrow { width: 36px; height: 36px; border-radius: 50%; background: var(--on-accent); color: var(--accent); display: grid; place-items: center; transition: transform .2s ease; }
+  .group:hover .arrow { transform: translateX(4px); }
+  .g-foot { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 12px 18px; }
+  .hint { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 14px; }
 
+  /* deals that already went out */
+  .sec { margin-top: 72px; }
+  .sec h2 { font-family: var(--display); font-weight: 900; font-size: clamp(40px, 9vw, 72px); line-height: .9; text-transform: uppercase; }
+  .sec h2 em { font-style: normal; color: var(--lime); }
+  .sec p.sub { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+  .item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .item .ph { background: var(--photo); aspect-ratio: 4 / 3; }
+  .item .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .item .tx { padding: 12px; }
+  .item h3 { font-size: 14px; font-weight: 500; line-height: 1.3; color: #d9d8d2; }
+  .item .was { font-family: var(--mono); font-size: 12px; color: #6c7079; margin-top: 8px; }
+  .item .now { font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1; color: var(--lime); }
+  /* odd item out on the 2-column phone grid: lay it flat across both columns */
+  .item:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .item:last-child .ph { aspect-ratio: auto; height: 100%; }
+  .item .off { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; background: var(--lime); color: #0c0d0f; border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: 5px; }
+
+  /* how it works: true facts only */
+  .facts { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 24px; }
+  .fact { background: var(--bg); padding: 18px; }
+  .fact b { display: block; font-family: var(--display); font-weight: 900; font-size: 26px; text-transform: uppercase; }
+  .fact span { color: #c9c8c2; font-size: 15px; }
+
+  footer { margin: 64px 0 0; padding: 24px 0 120px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  /* sticky bar with both groups, shows after the cards leave the screen */
   .sticky {
-    position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, var(--cream) 65%, transparent);
+    position: fixed; inset: auto 0 0; z-index: 10; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(12, 13, 15, .92); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
     transition: transform .25s ease;
   }
-  .sticky[hidden] { display: block; transform: translateY(110%); }
-  .sticky .cta { max-width: 428px; margin: 0 auto; }
-  @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+  .sticky[hidden] { display: grid; transform: translateY(110%); }
+  .shot { aspect-ratio: 16 / 10; }
+  .sticky a { text-align: center; text-decoration: none; font-family: var(--display); font-weight: 900; font-size: 20px; text-transform: uppercase; padding: 12px; border-radius: 10px; color: #0c0d0f; }
+  .sticky a:first-child { background: var(--lime); }
+  .sticky a:last-child { background: var(--coral); }
+
+  @media (min-width: 760px) {
+    .wrap { padding: 0 32px; }
+    .groups { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid { grid-template-columns: repeat(5, 1fr); }
+    .item:last-child { grid-column: auto; display: block; }
+    .item:last-child .ph { aspect-ratio: 4 / 3; height: auto; }
+    .facts { grid-template-columns: repeat(3, 1fr); }
+    .sticky { display: none !important; }
+    footer { padding-bottom: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    h1 .l, .ticker-track { animation: none; }
+    .group, .arrow, .sticky { transition: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <p class="tag">Descontos VIP JJ · WhatsApp</p>
-  <h1>Esse preço só saiu <em>no grupo</em></h1>
-  <p class="sub">Todo dia um achadinho de marca com desconto de verdade. Tênis, roupa de treino e mais. É só entrar.</p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./">Descontos <span>VIP</span> JJ</a>
+    <a class="ig" href="https://www.instagram.com/descontosvipjj/" rel="noopener">@descontosvipjj</a>
+  </header>
 
-  <a class="cta js-group" href="https://chat.whatsapp.com/C4xZGv7Ck0q6Np0kgFcRUA">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
-    Entrar no grupo grátis
-  </a>
-  <p class="free">Sem custo. Sai quando quiser.</p>
-
-  <div class="strip" aria-label="Achados que já saíram no grupo">
-    <img src="img/p11.jpg" width="540" height="431" alt="Tênis Nike Downshifter 14 por R$ 279,99">
-    <img src="img/p12.jpg" width="540" height="431" alt="Tênis Mizuno Jet 8 por R$ 220,58">
-    <img src="img/p13.jpg" width="540" height="431" alt="Kit 4 shorts 2 em 1 dry fit por R$ 87,00">
-    <img src="img/p14.jpg" width="540" height="431" alt="Kit 2 jaquetas corta-vento por R$ 93,98">
-    <img src="img/p15.jpg" width="540" height="431" alt="Short fitness cintura alta por R$ 39,98">
-  </div>
-  <p class="note">Preços postados no grupo em nov/2026. Sujeito a alteração.</p>
-
-  <ul>
-    <li><b>Todo dia</b>Achados novos postados direto no grupo.</li>
-    <li><b>Marca boa</b>Nike, Mizuno e outras, com o preço de antes e o de agora.</li>
-    <li><b>Sem spam</b>Só oferta. Se não curtir, é só sair.</li>
-  </ul>
-</main>
-
-<div class="sticky">
-  <a class="cta js-group" href="https://chat.whatsapp.com/C4xZGv7Ck0q6Np0kgFcRUA">Entrar no grupo grátis</a>
+  <p class="eyebrow">2 grupos no WhatsApp · grátis</p>
+  <h1><span class="l">O preço</span><span class="l">só sai</span><span class="l">no grupo</span></h1>
+  <p class="lead">Todo dia a gente posta tênis, roupa de treino e kits de marca com <b>o preço de antes e o de agora</b>. Escolha um grupo e entre.</p>
 </div>
 
-<script>
-  // ponytail: 50/50 split between the two groups, same group on return visits. Switch to weighted when one group nears 1024 members.
-  var GROUPS = [
-    "https://chat.whatsapp.com/Ex4tPH3vzraAVLJXUou74g",
-    "https://chat.whatsapp.com/C4xZGv7Ck0q6Np0kgFcRUA"
-  ];
-  var link;
-  try { link = localStorage.getItem("jj_group"); } catch (e) {}
-  if (GROUPS.indexOf(link) < 0) {
-    link = GROUPS[Math.floor(Math.random() * GROUPS.length)];
-    try { localStorage.setItem("jj_group", link); } catch (e) {}
-  }
-  document.querySelectorAll(".js-group").forEach(function (a) { a.href = link; });
+<div class="ticker" aria-label="Ofertas que já saíram nos grupos">
+  <div class="ticker-track">
+    <div class="ticker-set">
+      <span class="deal"><span class="n">Nike Downshifter 14</span><s>R$ 449,99</s><b>R$ 279,99</b></span>
+      <span class="deal"><span class="n">Mizuno Jet 8</span><s>R$ 399,99</s><b>R$ 220,58</b></span>
+      <span class="deal"><span class="n">Kit 4 shorts dry fit</span><s>R$ 189,90</s><b>R$ 87,00</b></span>
+      <span class="deal"><span class="n">Kit 2 jaquetas</span><s>R$ 180,74</s><b>R$ 93,98</b></span>
+      <span class="deal"><span class="n">Short fitness</span><s>R$ 99,95</s><b>R$ 39,98</b></span>
+    </div>
+    <div class="ticker-set" aria-hidden="true">
+      <span class="deal"><span class="n">Nike Downshifter 14</span><s>R$ 449,99</s><b>R$ 279,99</b></span>
+      <span class="deal"><span class="n">Mizuno Jet 8</span><s>R$ 399,99</s><b>R$ 220,58</b></span>
+      <span class="deal"><span class="n">Kit 4 shorts dry fit</span><s>R$ 189,90</s><b>R$ 87,00</b></span>
+      <span class="deal"><span class="n">Kit 2 jaquetas</span><s>R$ 180,74</s><b>R$ 93,98</b></span>
+      <span class="deal"><span class="n">Short fitness</span><s>R$ 99,95</s><b>R$ 39,98</b></span>
+    </div>
+  </div>
+</div>
 
-  // sticky button only after the main button leaves the screen
+<main class="wrap">
+  <section class="groups" id="grupos" aria-label="Escolha seu grupo">
+    <a class="group g1" href="https://chat.whatsapp.com/Ex4tPH3vzraAVLJXUou74g" rel="noopener">
+      <div class="shot">
+        <img src="img/x11.jpg" width="640" height="480" alt="Tênis Nike Downshifter 14">
+        <div class="pills"><span class="pill">Nº 01 <i>/</i> Grupo 1</span><span class="pill open">Aberto</span></div>
+      </div>
+      <div class="g-body">
+        <p class="g-title">Grupo 1</p>
+        <p class="g-desc">Achados de tênis, roupa de treino e kits, todo dia.</p>
+      </div>
+      <span class="g-cta">Entrar no grupo 1 <span class="arrow" aria-hidden="true">→</span></span>
+      <span class="g-foot">WhatsApp · vagas limitadas</span>
+    </a>
+
+    <a class="group g2" href="https://chat.whatsapp.com/C4xZGv7Ck0q6Np0kgFcRUA" rel="noopener">
+      <div class="shot">
+        <img src="img/x14.jpg" width="640" height="480" alt="Kit 2 jaquetas corta-vento">
+        <div class="pills"><span class="pill">Nº 02 <i>/</i> Grupo 2</span><span class="pill open">Aberto</span></div>
+      </div>
+      <div class="g-body">
+        <p class="g-title">Grupo 2</p>
+        <p class="g-desc">Mesmo esquema: achado de marca com desconto, todo dia.</p>
+      </div>
+      <span class="g-cta">Entrar no grupo 2 <span class="arrow" aria-hidden="true">→</span></span>
+      <span class="g-foot">WhatsApp · vagas limitadas</span>
+    </a>
+  </section>
+  <p class="hint">Grupo cheio? Entre no outro.</p>
+
+  <section class="sec" aria-labelledby="saiu">
+    <h2 id="saiu">Já saiu <em>no grupo</em></h2>
+    <p class="sub">Ofertas postadas em nov/2026. Preço e estoque podem mudar.</p>
+    <div class="grid">
+      <article class="item"><div class="ph"><img src="img/x11.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Tênis Nike Downshifter 14</h3><p class="was">de <s>R$ 449,99</s></p><p class="now">R$ 279,99<span class="off">-38%</span></p></div></article>
+      <article class="item"><div class="ph"><img src="img/x12.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Tênis Mizuno Jet 8</h3><p class="was">de <s>R$ 399,99</s></p><p class="now">R$ 220,58<span class="off">-45%</span></p></div></article>
+      <article class="item"><div class="ph"><img src="img/x13.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Kit 4 shorts 2 em 1 dry fit</h3><p class="was">de <s>R$ 189,90</s></p><p class="now">R$ 87,00<span class="off">-54%</span></p></div></article>
+      <article class="item"><div class="ph"><img src="img/x14.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Kit 2 jaquetas corta-vento</h3><p class="was">de <s>R$ 180,74</s></p><p class="now">R$ 93,98<span class="off">-48%</span></p></div></article>
+      <article class="item"><div class="ph"><img src="img/x15.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Short fitness cintura alta</h3><p class="was">de <s>R$ 99,95</s></p><p class="now">R$ 39,98<span class="off">-60%</span></p></div></article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="como">
+    <h2 id="como">Como <em>funciona</em></h2>
+    <div class="facts">
+      <div class="fact"><b>Grátis</b><span>Entrar e ficar no grupo não custa nada.</span></div>
+      <div class="fact"><b>Só oferta</b><span>O grupo é só pra postar achado. Sem corrente, sem conversa.</span></div>
+      <div class="fact"><b>Sai quando quiser</b><span>Não curtiu? É só sair do grupo.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    Descontos VIP JJ · <a href="https://www.instagram.com/descontosvipjj/" rel="noopener">@descontosvipjj</a><br>
+    Os preços são das lojas no momento da postagem e podem mudar.
+  </footer>
+</main>
+
+<nav class="sticky" aria-label="Entrar no grupo">
+  <a href="https://chat.whatsapp.com/Ex4tPH3vzraAVLJXUou74g" rel="noopener">Grupo 1 →</a>
+  <a href="https://chat.whatsapp.com/C4xZGv7Ck0q6Np0kgFcRUA" rel="noopener">Grupo 2 →</a>
+</nav>
+
+<script>
+  // sticky bar only once the group cards are off screen (mobile only, CSS hides it on desktop)
+  // hidden while any group button is on screen, so there is always one button in view
   var sticky = document.querySelector(".sticky");
   if ("IntersectionObserver" in window) {
-    sticky.hidden = true;
-    new IntersectionObserver(function (e) { sticky.hidden = e[0].isIntersecting; })
-      .observe(document.querySelector("main .cta"));
+    var seen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      sticky.hidden = seen.size > 0;
+    });
+    document.querySelectorAll(".g-cta").forEach(function (el) { io.observe(el); });
   }
 </script>
 </body>
