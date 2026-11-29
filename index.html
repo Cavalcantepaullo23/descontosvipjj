@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descontos VIP JJ · Grupos de achados no WhatsApp</title>
-<meta name="description" content="Tênis e roupa de treino de marca com desconto, postados todo dia nos grupos do WhatsApp. Entrar é grátis.">
+<meta name="description" content="Tênis, roupa de treino e perfume de marca com desconto, pra ele e pra ela, postados todo dia nos grupos do WhatsApp. Entrar é grátis.">
 <meta property="og:title" content="O preço só sai no grupo · Descontos VIP JJ">
 <meta property="og:description" content="Achados de marca todo dia no WhatsApp. Escolha seu grupo, é grátis.">
 <meta property="og:image" content="https://descontosvipjj.com.br/img/x11.jpg">
@@ -82,6 +82,7 @@
   .g2 { --accent: var(--coral); --on-accent: #0c0d0f; }
   .shot { position: relative; background: var(--photo); aspect-ratio: 4 / 3; }
   .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .g2 .shot img { object-position: 50% 20%; }
   .pills { position: absolute; inset: 12px 12px auto; display: flex; justify-content: space-between; }
   .pill { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(12, 13, 15, .86); color: var(--text); padding: 6px 10px; border-radius: 999px; }
   .pill i { font-style: normal; color: var(--accent); }
@@ -114,8 +115,6 @@
   .item .was { font-family: var(--mono); font-size: 12px; color: #6c7079; margin-top: 8px; }
   .item .now { font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1; color: var(--lime); }
   /* odd item out on the 2-column phone grid: lay it flat across both columns */
-  .item:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
-  .item:last-child .ph { aspect-ratio: auto; height: 100%; }
   .item .off { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; background: var(--lime); color: #0c0d0f; border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: 5px; }
 
   /* how it works: true facts only */
@@ -142,9 +141,7 @@
   @media (min-width: 760px) {
     .wrap { padding: 0 32px; }
     .groups { grid-template-columns: 1fr 1fr; gap: 20px; }
-    .grid { grid-template-columns: repeat(5, 1fr); }
-    .item:last-child { grid-column: auto; display: block; }
-    .item:last-child .ph { aspect-ratio: 4 / 3; height: auto; }
+    .grid { grid-template-columns: repeat(6, 1fr); }
     .facts { grid-template-columns: repeat(3, 1fr); }
     .sticky { display: none !important; }
     footer { padding-bottom: 40px; }
@@ -176,13 +173,16 @@
 
   <p class="eyebrow">2 grupos no WhatsApp · grátis</p>
   <h1><span class="l">O preço</span><span class="l">só sai</span><span class="l">no grupo</span></h1>
-  <p class="lead">Todo dia a gente posta tênis, roupa de treino e kits de marca com <b>o preço de antes e o de agora</b>. Escolha um grupo e entre.</p>
+  <p class="lead">Todo dia a gente posta tênis, roupa de treino, perfume e kits de marca, <b>pra ele e pra ela</b>, com o desconto na cara. Escolha um grupo e entre.</p>
 </div>
 
 <div class="ticker" aria-label="Ofertas que já saíram nos grupos">
   <div class="ticker-track">
     <div class="ticker-set">
       <span class="deal"><span class="n">Nike Downshifter 14</span><s>R$ 449,99</s><b>R$ 279,99</b></span>
+      <span class="deal"><span class="n">Conjunto fitness Virginia</span><b>-59%</b></span>
+      <span class="deal"><span class="n">Legging Selene</span><b>-68%</b></span>
+      <span class="deal"><span class="n">Liz Flora O Boticário</span><b>-60%</b></span>
       <span class="deal"><span class="n">Mizuno Jet 8</span><s>R$ 399,99</s><b>R$ 220,58</b></span>
       <span class="deal"><span class="n">Kit 4 shorts dry fit</span><s>R$ 189,90</s><b>R$ 87,00</b></span>
       <span class="deal"><span class="n">Kit 2 jaquetas</span><s>R$ 180,74</s><b>R$ 93,98</b></span>
@@ -190,6 +190,9 @@
     </div>
     <div class="ticker-set" aria-hidden="true">
       <span class="deal"><span class="n">Nike Downshifter 14</span><s>R$ 449,99</s><b>R$ 279,99</b></span>
+      <span class="deal"><span class="n">Conjunto fitness Virginia</span><b>-59%</b></span>
+      <span class="deal"><span class="n">Legging Selene</span><b>-68%</b></span>
+      <span class="deal"><span class="n">Liz Flora O Boticário</span><b>-60%</b></span>
       <span class="deal"><span class="n">Mizuno Jet 8</span><s>R$ 399,99</s><b>R$ 220,58</b></span>
       <span class="deal"><span class="n">Kit 4 shorts dry fit</span><s>R$ 189,90</s><b>R$ 87,00</b></span>
       <span class="deal"><span class="n">Kit 2 jaquetas</span><s>R$ 180,74</s><b>R$ 93,98</b></span>
@@ -207,7 +210,7 @@
       </div>
       <div class="g-body">
         <p class="g-title">Grupo 1</p>
-        <p class="g-desc">Achados de tênis, roupa de treino e kits, todo dia.</p>
+        <p class="g-desc">Tênis, roupa de treino e kit de marca com desconto, todo dia.</p>
       </div>
       <span class="g-cta">Entrar no grupo 1 <span class="arrow" aria-hidden="true">→</span></span>
       <span class="g-foot">WhatsApp · vagas limitadas</span>
@@ -215,12 +218,12 @@
 
     <a class="group g2" href="https://chat.whatsapp.com/C4xZGv7Ck0q6Np0kgFcRUA" rel="noopener">
       <div class="shot">
-        <img src="img/x14.jpg" width="640" height="480" alt="Kit 2 jaquetas corta-vento">
+        <img src="img/f1.jpg" width="640" height="480" alt="Conjunto fitness Virginia">
         <div class="pills"><span class="pill">Nº 02 <i>/</i> Grupo 2</span><span class="pill open">Aberto</span></div>
       </div>
       <div class="g-body">
         <p class="g-title">Grupo 2</p>
-        <p class="g-desc">Mesmo esquema: achado de marca com desconto, todo dia.</p>
+        <p class="g-desc">Look fitness, perfume e achado de marca pra ela e pra ele, todo dia.</p>
       </div>
       <span class="g-cta">Entrar no grupo 2 <span class="arrow" aria-hidden="true">→</span></span>
       <span class="g-foot">WhatsApp · vagas limitadas</span>
@@ -232,11 +235,12 @@
     <h2 id="saiu">Já saiu <em>no grupo</em></h2>
     <p class="sub">Ofertas postadas em nov/2026. Preço e estoque podem mudar.</p>
     <div class="grid">
+      <article class="item"><div class="ph"><img src="img/f1.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Conjunto fitness Virginia</h3><p class="was">saiu com</p><p class="now">59%<span class="off">OFF</span></p></div></article>
       <article class="item"><div class="ph"><img src="img/x11.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Tênis Nike Downshifter 14</h3><p class="was">de <s>R$ 449,99</s></p><p class="now">R$ 279,99<span class="off">-38%</span></p></div></article>
+      <article class="item"><div class="ph"><img src="img/f2.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Legging Selene</h3><p class="was">saiu com</p><p class="now">68%<span class="off">OFF</span></p></div></article>
       <article class="item"><div class="ph"><img src="img/x12.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Tênis Mizuno Jet 8</h3><p class="was">de <s>R$ 399,99</s></p><p class="now">R$ 220,58<span class="off">-45%</span></p></div></article>
+      <article class="item"><div class="ph"><img src="img/f3.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Liz Flora O Boticário</h3><p class="was">saiu com</p><p class="now">60%<span class="off">OFF</span></p></div></article>
       <article class="item"><div class="ph"><img src="img/x13.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Kit 4 shorts 2 em 1 dry fit</h3><p class="was">de <s>R$ 189,90</s></p><p class="now">R$ 87,00<span class="off">-54%</span></p></div></article>
-      <article class="item"><div class="ph"><img src="img/x14.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Kit 2 jaquetas corta-vento</h3><p class="was">de <s>R$ 180,74</s></p><p class="now">R$ 93,98<span class="off">-48%</span></p></div></article>
-      <article class="item"><div class="ph"><img src="img/x15.jpg" width="640" height="480" alt="" loading="lazy"></div><div class="tx"><h3>Short fitness cintura alta</h3><p class="was">de <s>R$ 99,95</s></p><p class="now">R$ 39,98<span class="off">-60%</span></p></div></article>
     </div>
   </section>
 
