@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seus achados no WhatsApp · Descontos VIP JJ</title>
+<meta name="description" content="Responde 2 perguntas e recebe no WhatsApp os achados de marca que combinam com você.">
+<meta property="og:title" content="Quais achados combinam com você? · Descontos VIP JJ">
+<meta property="og:image" content="https://descontosvipjj.com.br/img/x11.jpg">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@500;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0d0f; --surface: #15171b; --line: #2a2d33; --text: #f2f1ec; --muted: #8b8f98;
+    --lime: #d7ff3a; --coral: #ff6b3d; --err: #ff8a7a;
+    --display: "Big Shoulders Display", Impact, sans-serif;
+    --body: "Onest", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.45; min-height: 100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 48px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .brand { font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--lime); }
+  .ig { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; }
+
+  .bar { height: 6px; background: var(--surface); border-radius: 999px; overflow: hidden; margin: 6px 0 22px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--lime); transition: width .3s ease; }
+  .step-n { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  .step { display: none; }
+  .step.on { display: block; animation: in .25s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  h1 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 12vw, 72px); line-height: .9; margin: 10px 0 12px; outline: none; }
+  h1 em { font-style: normal; color: var(--lime); }
+  .sub { color: #c9c8c2; margin-bottom: 22px; }
+
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px; font: 500 17px/1.3 var(--body); cursor: pointer;
+    transition: border-color .15s, transform .15s, background .15s;
+  }
+  .opt .ic { font-size: 26px; line-height: 1; width: 32px; text-align: center; }
+  .opt small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+  .opt:hover { border-color: var(--lime); }
+  .opt:active { transform: scale(.98); }
+  .opt:focus-visible, .field input:focus-visible, .cta:focus-visible, .back:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .field input {
+    width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 12px;
+    padding: 15px 16px; font: 500 18px var(--body);
+  }
+  .field input[aria-invalid="true"] { border-color: var(--err); }
+  .msg { color: var(--err); font-size: 14px; min-height: 20px; margin: -4px 0 8px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .cta {
+    display: block; width: 100%; border: 0; border-radius: 14px; cursor: pointer; text-align: center; text-decoration: none;
+    background: var(--lime); color: #0c0d0f; padding: 17px; margin-top: 6px;
+    font-family: var(--display); font-weight: 900; font-size: 26px; letter-spacing: .03em; text-transform: uppercase;
+  }
+  .cta.g2 { background: var(--coral); }
+  .cta[disabled] { opacity: .6; cursor: wait; }
+  .legal { font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .legal a { color: var(--muted); }
+  .back { background: none; border: 0; color: var(--muted); font: 500 14px var(--body); cursor: pointer; margin-top: 16px; padding: 6px 0; }
+
+  .done-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 18px 0 12px; }
+  .done-card p { color: #c9c8c2; }
+  .done-card b { color: var(--text); }
+  .groups { display: grid; gap: 10px; }
+
+  @media (prefers-reduced-motion: reduce) { .step.on, .bar i, .opt { animation: none; transition: none; } }
+</style>
+<!-- Meta Pixel: Descontos VIP JJ - Site -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1481479970836692');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=1481479970836692&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./">Descontos <span>VIP</span> JJ</a>
+    <a class="ig" href="https://www.instagram.com/descontosvipjj/" rel="noopener">@descontosvipjj</a>
+  </header>
+
+  <p class="step-n" id="stepN">Pergunta 1 de 3</p>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+
+  <section class="step on" data-step="1" aria-labelledby="q1">
+    <h1 id="q1">O que você <em>mais caça</em>?</h1>
+    <p class="sub">A gente separa os achados pelo que você curte.</p>
+    <div class="opts" data-key="procura">
+      <button class="opt" type="button" data-v="Tênis"><span class="ic">👟</span>Tênis</button>
+      <button class="opt" type="button" data-v="Roupa fitness"><span class="ic">🏋️</span>Roupa fitness</button>
+      <button class="opt" type="button" data-v="Perfume e beleza"><span class="ic">✨</span>Perfume e beleza</button>
+      <button class="opt" type="button" data-v="Um pouco de tudo"><span class="ic">🛍️</span>Um pouco de tudo</button>
+    </div>
+  </section>
+
+  <section class="step" data-step="2" aria-labelledby="q2">
+    <h1 id="q2">Quanto você <em>topa pagar</em>?</h1>
+    <p class="sub">Por peça, numa promoção boa.</p>
+    <div class="opts" data-key="gasto">
+      <button class="opt" type="button" data-v="Até R$100"><span class="ic">💸</span><span>Até R$ 100<small>Só se tiver muito barato</small></span></button>
+      <button class="opt" type="button" data-v="R$100 a R$250"><span class="ic">💰</span><span>R$ 100 a R$ 250<small>Pago se for marca boa</small></span></button>
+      <button class="opt" type="button" data-v="Mais de R$250"><span class="ic">💎</span><span>Mais de R$ 250<small>Quero o top com desconto</small></span></button>
+    </div>
+    <button class="back" type="button" data-back>← Voltar</button>
+  </section>
+
+  <section class="step" data-step="3" aria-labelledby="q3">
+    <h1 id="q3">Pra onde a gente <em>manda</em>?</h1>
+    <p class="sub">Seus achados chegam no WhatsApp. Sem spam, sai quando quiser.</p>
+    <form id="lead" novalidate>
+      <div class="field">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="given-name" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label for="zap">WhatsApp com DDD</label>
+        <input id="zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(77) 99999-9999" maxlength="16" required>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+      <p class="msg" id="msg" role="alert"></p>
+      <button class="cta" id="send" type="submit">Quero meus achados</button>
+      <p class="legal">Ao enviar, você aceita receber ofertas do Descontos VIP JJ no WhatsApp. <a href="privacidade.html">Privacidade</a>.</p>
+    </form>
+    <button class="back" type="button" data-back>← Voltar</button>
+  </section>
+
+  <section class="step" data-step="4" aria-labelledby="q4">
+    <h1 id="q4">Tá <em>dentro</em>!</h1>
+    <div class="done-card"><p>Anotado, <b id="doneName">você</b>. Os achados de <b id="doneWhat">marca</b> vão chegar no seu WhatsApp.</p></div>
+    <p class="sub">Quer ver tudo agora? Entra num dos grupos, as ofertas saem lá primeiro:</p>
+    <div class="groups">
+      <a class="cta" href="https://chat.whatsapp.com/Ex4tPH3vzraAVLJXUou74g" rel="noopener" data-group="Grupo 1">Entrar no Grupo 1</a>
+      <a class="cta g2" href="https://chat.whatsapp.com/C4xZGv7Ck0q6Np0kgFcRUA" rel="noopener" data-group="Grupo 2">Entrar no Grupo 2</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycby-XFt8Mz11My3MW01i6S76YCZ0hqpx0USDO4vVjja376PRxQ99aiMyt1sdaq_H1PxQ/exec";
+  var answers = {};
+  var params = new URLSearchParams(location.search);
+  var steps = document.querySelectorAll(".step");
+  var stepN = document.getElementById("stepN");
+  var barFill = document.getElementById("barFill");
+
+  function show(n) {
+    steps.forEach(function (s) { s.classList.toggle("on", +s.dataset.step === n); });
+    stepN.textContent = n < 4 ? "Pergunta " + n + " de 3" : "Pronto";
+    barFill.style.width = (n < 4 ? (n - 1) / 3 * 100 : 100) + "%";
+    window.scrollTo(0, 0);
+    var h = document.querySelector('.step[data-step="' + n + '"] h1');
+    if (h && n > 1) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  }
+
+  document.querySelectorAll(".opts").forEach(function (group) {
+    group.addEventListener("click", function (ev) {
+      var btn = ev.target.closest(".opt");
+      if (!btn) return;
+      answers[group.dataset.key] = btn.dataset.v;
+      var cur = +group.closest(".step").dataset.step;
+      if (cur === 1 && window.fbq) fbq("trackCustom", "QuizStart", { procura: btn.dataset.v });
+      show(cur + 1);
+    });
+  });
+  document.querySelectorAll("[data-back]").forEach(function (b) {
+    b.addEventListener("click", function () { show(+b.closest(".step").dataset.step - 1); });
+  });
+
+  var zap = document.getElementById("zap");
+  zap.addEventListener("input", function () {
+    var d = zap.value.replace(/\D/g, "").slice(0, 11);
+    var out = d;
+    if (d.length > 2) out = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 6) out = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    zap.value = out;
+  });
+
+  var form = document.getElementById("lead");
+  var msg = document.getElementById("msg");
+  var send = document.getElementById("send");
+
+  function fail(el, text) {
+    msg.textContent = text;
+    if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var nomeEl = document.getElementById("nome");
+    nomeEl.removeAttribute("aria-invalid"); zap.removeAttribute("aria-invalid"); msg.textContent = "";
+    var nome = nomeEl.value.trim();
+    var digits = zap.value.replace(/\D/g, "");
+    if (nome.length < 2) return fail(nomeEl, "Escreve seu nome pra gente saber com quem fala.");
+    if (!/^[1-9]{2}9?\d{8}$/.test(digits)) return fail(zap, "Confere o WhatsApp: DDD + número, tipo (77) 99999-9999.");
+
+    send.disabled = true; send.textContent = "Enviando...";
+    var payload = {
+      nome: nome, whatsapp: digits, procura: answers.procura || "", gasto: answers.gasto || "",
+      site: document.getElementById("site").value,
+      utm_source: params.get("utm_source") || "", utm_campaign: params.get("utm_campaign") || "",
+      utm_content: params.get("utm_content") || "", fbclid: params.get("fbclid") || "", pagina: "quiz"
+    };
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.error || "erro");
+        if (window.fbq) fbq("track", "CompleteRegistration", { content_name: "quiz", status: answers.procura || "" });
+        document.getElementById("doneName").textContent = nome.split(" ")[0];
+        document.getElementById("doneWhat").textContent = (answers.procura || "marca").toLowerCase();
+        show(4);
+      })
+      .catch(function () {
+        send.disabled = false; send.textContent = "Quero meus achados";
+        fail(null, "Não deu pra enviar agora. Confere sua internet e tenta de novo.");
+      });
+  });
+
+  document.querySelectorAll("a[data-group]").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (!window.fbq || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      fbq("track", "Lead", { content_name: a.dataset.group, content_category: "quiz" });
+      setTimeout(function () { location.href = a.href; }, 300);
+    });
+  });
+})();
+</script>
+</body>
+</html>
